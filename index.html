@@ -2,6 +2,18 @@
 <html lang="ru">
 <head>
 <script>
+  (function () {
+    if (location.origin !== 'https://uenwue.github.io') return;
+    var launch = new URLSearchParams(location.hash.slice(1));
+    if (!launch.has('tgWebAppData') && !launch.has('tgWebAppPlatform')) return;
+    var url = new URL('/', 'https://app.navats.by');
+    url.search = location.search;
+    url.searchParams.delete('ui');
+    url.hash = location.hash;
+    location.replace(url.href);
+  })();
+</script>
+<script>
   // Цвет оформления (акцент): выбирается в настройках, общий для кабинета
   // учителя и приложения ученика. От него считаются тёмный оттенок, светлая
   // подложка и фон страницы (в светлой и тёмной теме).
